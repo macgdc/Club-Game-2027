@@ -99,6 +99,12 @@ func equip(weapon_scene: PackedScene) -> void:
 	#if is_attacking:
 		#is_attacking = false
 
+# ----------------------------------------------------------------
+# CURRENCY
+# ----------------------------------------------------------------
+func get_currency(amount: int) -> void:
+	self.currency += amount
+
 
 # ----------------------------------------------------------------
 # HITBOX
