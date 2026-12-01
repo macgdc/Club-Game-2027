@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 
 const SPEED = 300.0
+const CURRENCY_NAME = "Capycoins"
 
 var currency: int = 0
 var last_direction: Vector2 = Vector2.RIGHT
@@ -104,6 +105,9 @@ func equip(weapon_scene: PackedScene) -> void:
 # ----------------------------------------------------------------
 func get_currency(amount: int) -> void:
 	self.currency += amount
+
+	var currency_node = self.get_node("/root/Main/LevelRoot/Currency")
+	currency_node.text = "%s: %d" % [CURRENCY_NAME, self.currency]
 
 
 # ----------------------------------------------------------------
