@@ -6,6 +6,7 @@ const KNOCKBACK_RES: int = 0
 
 var is_alive: bool = true
 var health: int = 100
+var value: int = 1
 var target = null
 
 @onready var animated_sprite_2d = $AnimatedSprite2D
@@ -48,7 +49,10 @@ func _die() -> void:
 	
 	take_damage_sound.pitch_scale = 0.5
 	take_damage_sound.play()
-	
+
+	var player = get_node("/root/Main/LevelRoot/Player")
+	player.gain_currency(self.value)
+
 	# Disabling collision
 	$CollisionShape2D.set_deferred("disabled", true)
 	$Sight/CollisionShape2D.set_deferred("disabled", true)
