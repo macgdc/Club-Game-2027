@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 
+var currency: int = 0
 var last_direction: Vector2 = Vector2.RIGHT
 var weapon: Weapon
 @export var starting_weapon: PackedScene
