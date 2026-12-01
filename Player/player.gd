@@ -103,7 +103,7 @@ func equip(weapon_scene: PackedScene) -> void:
 # ----------------------------------------------------------------
 # CURRENCY
 # ----------------------------------------------------------------
-func get_currency(amount: int) -> void:
+func gain_currency(amount: int) -> void:
 	self.currency += amount
 
 	var currency_node = self.get_node("/root/Main/LevelRoot/Currency")

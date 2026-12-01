@@ -51,7 +51,7 @@ func _die() -> void:
 	take_damage_sound.play()
 
 	var player = get_node("/root/Main/LevelRoot/Player")
-	player.get_currency(self.value)
+	player.gain_currency(self.value)
 
 	# Disabling collision
 	$CollisionShape2D.set_deferred("disabled", true)
