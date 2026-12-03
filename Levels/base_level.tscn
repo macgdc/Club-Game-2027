@@ -4,6 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://bfl4bfdcr5nu1" path="res://Assets-TEMP/Images/TileSet/Grass_Middle.png" id="2_m1e4t"]
 [ext_resource type="PackedScene" uid="uid://lw13qr4c2fbj" path="res://Player/player.tscn" id="3_j3xrb"]
 [ext_resource type="PackedScene" uid="uid://ci3d8nkkent41" path="res://Enemies/Slime/slime.tscn" id="4_5y487"]
+[ext_resource type="Script" uid="uid://iixnhnas4feg" path="res://Levels/hud.gd" id="5_j3xrb"]
+[ext_resource type="Texture2D" uid="uid://b77xtw2tviwrf" path="res://HUD/Assets/disk_under.png" id="6_6jk1m"]
+[ext_resource type="Texture2D" uid="uid://da2x54lev4ym6" path="res://HUD/Assets/hp_bar_under.png" id="6_u1nwe"]
+[ext_resource type="Texture2D" uid="uid://do1nn34xvtdfn" path="res://HUD/Assets/disk_progress.png" id="7_2kef7"]
+[ext_resource type="Texture2D" uid="uid://nlyfgdf85dry" path="res://HUD/Assets/hp_bar_slice.png" id="7_jg3su"]
+[ext_resource type="Texture2D" uid="uid://djsfn8jj4y5q1" path="res://HUD/Assets/hp_slice_white.png" id="7_u1nwe"]
+[ext_resource type="Texture2D" uid="uid://w8cw36qmgwgs" path="res://HUD/Assets/yuzu_icon.png" id="8_npxkb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lai3q"]
 texture = ExtResource("1_ruyyf")
@@ -57,3 +64,188 @@ position = Vector2(1312, 421)
 
 [node name="Slime5" parent="Enemies" unique_id=1994342251 instance=ExtResource("4_5y487")]
 position = Vector2(112, 680)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=268217589]
+script = ExtResource("5_j3xrb")
+
+[node name="Disks" type="HBoxContainer" parent="HUD" unique_id=1076947989]
+offset_left = 69.0
+offset_top = 90.0
+offset_right = 78.0
+offset_bottom = 103.0
+scale = Vector2(4, 4)
+theme_override_constants/separation = 1
+
+[node name="EnergyDisk" type="TextureProgressBar" parent="HUD/Disks" unique_id=1717987821]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+value = 0.5
+texture_under = ExtResource("6_6jk1m")
+texture_progress = ExtResource("7_2kef7")
+
+[node name="EnergyDisk2" type="TextureProgressBar" parent="HUD/Disks" unique_id=1637672814]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+value = 0.5
+texture_under = ExtResource("6_6jk1m")
+texture_progress = ExtResource("7_2kef7")
+
+[node name="EnergyDisk3" type="TextureProgressBar" parent="HUD/Disks" unique_id=1935979006]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+value = 0.5
+texture_under = ExtResource("6_6jk1m")
+texture_progress = ExtResource("7_2kef7")
+
+[node name="Slices" type="HBoxContainer" parent="HUD" unique_id=1125211877]
+offset_left = 73.0
+offset_top = 34.0
+offset_right = 132.0
+offset_bottom = 47.0
+scale = Vector2(4, 4)
+theme_override_constants/separation = -3
+
+[node name="WhiteSlice1" type="TextureProgressBar" parent="HUD/Slices" unique_id=1400020790]
+layout_mode = 2
+max_value = 10.0
+step = 0.001
+value = 10.0
+texture_under = ExtResource("6_u1nwe")
+texture_progress = ExtResource("7_u1nwe")
+
+[node name="OrangeSlice" type="TextureProgressBar" parent="HUD/Slices/WhiteSlice1" unique_id=2043679773]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+max_value = 10.0
+value = 10.0
+texture_progress = ExtResource("7_jg3su")
+
+[node name="WhiteSlice2" type="TextureProgressBar" parent="HUD/Slices" unique_id=1344288222]
+layout_mode = 2
+max_value = 10.0
+step = 0.001
+value = 10.0
+texture_under = ExtResource("6_u1nwe")
+texture_progress = ExtResource("7_u1nwe")
+
+[node name="OrangeSlice" type="TextureProgressBar" parent="HUD/Slices/WhiteSlice2" unique_id=216485284]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+max_value = 10.0
+value = 10.0
+texture_progress = ExtResource("7_jg3su")
+
+[node name="WhiteSlice3" type="TextureProgressBar" parent="HUD/Slices" unique_id=93270177]
+layout_mode = 2
+max_value = 10.0
+step = 0.001
+value = 10.0
+texture_under = ExtResource("6_u1nwe")
+texture_progress = ExtResource("7_u1nwe")
+
+[node name="OrangeSlice" type="TextureProgressBar" parent="HUD/Slices/WhiteSlice3" unique_id=1155840043]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+max_value = 10.0
+value = 10.0
+texture_progress = ExtResource("7_jg3su")
+
+[node name="WhiteSlice4" type="TextureProgressBar" parent="HUD/Slices" unique_id=1409642544]
+layout_mode = 2
+max_value = 10.0
+step = 0.001
+value = 10.0
+texture_under = ExtResource("6_u1nwe")
+texture_progress = ExtResource("7_u1nwe")
+
+[node name="OrangeSlice" type="TextureProgressBar" parent="HUD/Slices/WhiteSlice4" unique_id=107585288]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+max_value = 10.0
+value = 10.0
+texture_progress = ExtResource("7_jg3su")
+
+[node name="WhiteSlice5" type="TextureProgressBar" parent="HUD/Slices" unique_id=1291730657]
+layout_mode = 2
+max_value = 10.0
+step = 0.001
+value = 10.0
+texture_under = ExtResource("6_u1nwe")
+texture_progress = ExtResource("7_u1nwe")
+
+[node name="OrangeSlice" type="TextureProgressBar" parent="HUD/Slices/WhiteSlice5" unique_id=1834851995]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+max_value = 10.0
+value = 10.0
+texture_progress = ExtResource("7_jg3su")
+
+[node name="WhiteSlice6" type="TextureProgressBar" parent="HUD/Slices" unique_id=214539850]
+layout_mode = 2
+max_value = 10.0
+step = 0.001
+value = 10.0
+texture_under = ExtResource("6_u1nwe")
+texture_progress = ExtResource("7_u1nwe")
+
+[node name="OrangeSlice" type="TextureProgressBar" parent="HUD/Slices/WhiteSlice6" unique_id=1484618524]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+max_value = 10.0
+value = 10.0
+texture_progress = ExtResource("7_jg3su")
+
+[node name="WhiteSlice7" type="TextureProgressBar" parent="HUD/Slices" unique_id=519761887]
+layout_mode = 2
+max_value = 10.0
+step = 0.001
+value = 10.0
+texture_under = ExtResource("6_u1nwe")
+texture_progress = ExtResource("7_u1nwe")
+
+[node name="OrangeSlice" type="TextureProgressBar" parent="HUD/Slices/WhiteSlice7" unique_id=2010397356]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+max_value = 10.0
+value = 10.0
+texture_progress = ExtResource("7_jg3su")
+
+[node name="WhiteSlice8" type="TextureProgressBar" parent="HUD/Slices" unique_id=1913556385]
+layout_mode = 2
+max_value = 10.0
+step = 0.001
+value = 10.0
+texture_under = ExtResource("6_u1nwe")
+texture_progress = ExtResource("7_u1nwe")
+
+[node name="OrangeSlice" type="TextureProgressBar" parent="HUD/Slices/WhiteSlice8" unique_id=25452023]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+max_value = 10.0
+value = 10.0
+texture_progress = ExtResource("7_jg3su")
+
+[node name="YuzuIcon" type="Sprite2D" parent="HUD" unique_id=1104479171]
+position = Vector2(65, 74)
+scale = Vector2(4, 4)
+texture = ExtResource("8_npxkb")
+
+[node name="Button" type="Button" parent="HUD" unique_id=1897315795]
+offset_left = 93.0
+offset_top = 260.0
+offset_right = 206.0
+offset_bottom = 291.0
+text = "Take Damage"
+
+[connection signal="pressed" from="HUD/Button" to="HUD" method="_on_button_pressed"]
